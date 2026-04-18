@@ -1,0 +1,12 @@
+import { LineChart, Line, XAxis, YAxis, Tooltip } from "recharts";
+
+export default function Chart({ data }) {
+  return (
+    <LineChart width={400} height={300} data={data}>
+      <XAxis dataKey="date" />
+      <YAxis />
+      <Tooltip />
+      <Line type="monotone" dataKey="accuracy" />
+    </LineChart>
+  );
+}
