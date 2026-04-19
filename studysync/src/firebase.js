@@ -1,16 +1,22 @@
+// src/firebase.js
+
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
+// ✅ Use environment variables (for Vercel)
 const firebaseConfig = {
-  apiKey: "AIzaSyA6a2DyfrAiOJcpmVG4d0wILf_CHA77XUk",
-  authDomain: "studysync-4ea25.firebaseapp.com",
-  projectId: "studysync-4ea25",
-  storageBucket: "studysync-4ea25.firebasestorage.app",
-  messagingSenderId: "894832881149",
-  appId: "1:894832881149:web:5463b68557231155da3d94"
+  apiKey: import.meta.env.VITE_API_KEY,
+  authDomain: import.meta.env.VITE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_APP_ID,
 };
 
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
+
+// Export services
 export const auth = getAuth(app);
 export const db = getFirestore(app);
